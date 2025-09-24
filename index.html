@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #f2f2f2;
+    }
+    .box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 200px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #007BFF;
+      color: #fff;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>🌍 Weather App</h2>
+    <input type="text" id="cityInput" placeholder="Enter city">
+    <button id="btn">Get Weather</button>
+    <p id="result">Weather will appear here...</p>
+  </div>
+
+  <script>
+    const apiKey = "a5d3c27898bffd7a3c0b44aae5b09580"; // 🔑 Replace with your real OpenWeather API key
+
+    document.getElementById("btn").addEventListener("click", async () => {
+      const city = document.getElementById("cityInput").value.trim();
+      const result = document.getElementById("result");
+
+      if (!city) {
+        result.innerText = "⚠️ Please enter a city";
+        return;
+      }
+
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("City not found");
+
+        const data = await response.json();
+        result.innerText = `🌡️ ${data.name}: ${data.main.temp}°C, ${data.weather[0].description}`;
+      } catch (err) {
+        result.innerText = "❌ Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>

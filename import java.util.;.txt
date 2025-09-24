@@ -1,0 +1,35 @@
+import java.util.*;
+interface A
+{
+    void Area();
+}
+interface B
+{
+    void Volume();
+}
+class Rectangle implements A,B{
+      int length, breadth, height; 
+    Rectangle(int l, int b, int h) {
+        length = l;
+        breadth = b;
+        height = h;
+    }
+    public void Area(){
+    int a=length*breadth;
+    System.out.println("The area is"+a);
+}
+public void Volume(){
+    int v=length*breadth*height;
+    System.out.println("The volume is"+v);
+}
+    public static void main(String arg[]){
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the length,breadth and height");
+        int length=sc.nextInt();
+        int breadth=sc.nextInt();
+        int height=sc.nextInt();
+        Rectangle Rect=new Rectangle(length,breadth,height);
+        Rect.Area();
+        Rect.Volume();
+    }
+}
